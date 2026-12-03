@@ -1,0 +1,21 @@
+name: Aviso de nova inscricao
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restaurar contagem anterior
+        uses: actions/cache@v4
+        with:
+          path: state/total.json
+          key: inscricoes-total-${{ github.run_id }}
+          restore-keys: inscricoes-total-
+      - run: python3 aviso/aviso.py
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          SUPABASE_ANON: ${{ secrets.SUPABASE_ANON }}
