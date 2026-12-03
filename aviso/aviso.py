@@ -16,6 +16,7 @@ try:
 except Exception:
     antes = None   # primeira execução: só grava
 
+os.makedirs("state", exist_ok=True)
 json.dump({"total": total}, open(ESTADO, "w"))
 if antes is None or total <= antes:
     print("sem novidades", antes, total); raise SystemExit
