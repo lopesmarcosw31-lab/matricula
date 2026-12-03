@@ -58,6 +58,7 @@ button:disabled{opacity:.6;cursor:wait}
 details{margin:8px 0 0;font-size:.85rem;color:var(--suave)}
 summary{cursor:pointer;color:var(--preto);font-weight:500}
 a{color:var(--laranja)}
+.btn-sec{background:#fff;color:#141414;border:1.5px solid #141414;border-radius:10px;padding:12px 16px;font:600 15px Inter,sans-serif;cursor:pointer;margin:0 0 20px;width:100%}.btn-sec:hover{border-color:#F26522;color:#F26522}
 </style>
 </head>
 <body>
@@ -105,6 +106,38 @@ a{color:var(--laranja)}
           <textarea id="objetivo" maxlength="500" placeholder="Ex.: gosto de rock e quero tocar minhas músicas favoritas"></textarea>
           <p class="dica">Usamos o gosto musical do aluno para montar as aulas.</p></div>
       </div>
+    </fieldset>
+
+
+    <button type="button" id="add2" class="btn-sec">+ Tenho outro filho(a) para matricular</button>
+    <fieldset id="aluno2" style="display:none">
+      <legend>Segundo aluno</legend>
+      <p class="dica" style="margin:0 0 12px">O responsável, o endereço e as regras são os mesmos. Preencha só os dados do segundo aluno.</p>
+      <div class="grid">
+        <div class="full"><label for="aluno_nome_2">Nome completo do segundo aluno <span class="req">*</span></label>
+          <input type="text" id="aluno_nome_2" maxlength="120"></div>
+        <div><label for="aluno_apelido_2">Como gosta de ser chamado <span class="op">(opcional)</span></label>
+          <input type="text" id="aluno_apelido_2" maxlength="60"></div>
+        <div><label for="aluno_nascimento_2">Data de nascimento <span class="req">*</span></label>
+          <input type="date" id="aluno_nascimento_2"></div>
+        <div><label for="instrumento_2">Instrumento <span class="req">*</span></label>
+          <select id="instrumento_2"><option value="">Selecione</option><option>Bateria</option><option>Piano/Teclado</option><option>Violão</option><option>Guitarra</option><option>Baixo</option><option>Técnica vocal</option><option>Ukulele</option></select></div>
+        <div><label for="tem_instrumento_2">Tem o instrumento em casa?</label>
+          <select id="tem_instrumento_2"><option value="">Selecione</option><option>Sim</option><option>Não</option><option>Ainda vou providenciar</option></select></div>
+        <div class="full"><label for="nivel_2">Nível atual</label>
+          <select id="nivel_2"><option value="">Selecione</option><option>Nunca toquei</option><option>Iniciante</option><option>Já toco um pouco</option><option>Intermediário</option></select></div>
+        <div class="full"><label for="objetivo_2">O que gosta de ouvir e o que quer aprender? <span class="op">(opcional)</span></label>
+          <textarea id="objetivo_2" maxlength="500"></textarea></div>
+        <div><label for="dia1_2">1ª opção de dia <span class="req">*</span></label>
+          <select id="dia1_2"><option value="">Selecione</option><option>Segunda</option><option>Terça</option><option>Quarta</option><option>Quinta</option><option>Sexta</option></select></div>
+        <div><label for="hora1_2">1ª opção de horário <span class="req">*</span></label>
+          <select id="hora1_2"><option value="">Selecione</option><option>13h</option><option>14h</option><option>15h</option><option>16h</option><option>17h</option><option>18h</option><option>Noite (a combinar)</option></select></div>
+        <div><label for="dia2_2">2ª opção de dia</label>
+          <select id="dia2_2"><option value="">Selecione</option><option>Segunda</option><option>Terça</option><option>Quarta</option><option>Quinta</option><option>Sexta</option></select></div>
+        <div><label for="hora2_2">2ª opção de horário</label>
+          <select id="hora2_2"><option value="">Selecione</option><option>13h</option><option>14h</option><option>15h</option><option>16h</option><option>17h</option><option>18h</option><option>Noite (a combinar)</option></select></div>
+      </div>
+      <button type="button" id="rem2" class="btn-sec" style="margin-top:12px">Remover segundo aluno</button>
     </fieldset>
 
     <fieldset>
@@ -162,7 +195,7 @@ a{color:var(--laranja)}
     <fieldset>
       <legend>Valor e pagamento</legend>
       <div class="caixa">
-        <p style="margin:0">Mensalidade: <span class="valor">R$ 250,00</span></p>
+        <p style="margin:0">Mensalidade: <span class="valor">R$ 250,00</span> por aluno</p>
         <ul>
           <li>O vencimento é fixo e segue a data da primeira aula.</li>
           <li>A chave Pix é enviada pelo WhatsApp quando a matrícula for confirmada.</li>
@@ -254,6 +287,11 @@ a{color:var(--laranja)}
     this.value=s;
   });
 
+  var dois=false, a2=document.getElementById("aluno2"), b2=document.getElementById("add2");
+  b2.addEventListener("click",function(){dois=true;a2.style.display="";b2.style.display="none";document.getElementById("aluno_nome_2").focus()});
+  document.getElementById("rem2").addEventListener("click",function(){dois=false;a2.style.display="none";b2.style.display="";
+    a2.querySelectorAll("input,select,textarea").forEach(function(e){e.value=""})});
+
   f.addEventListener("submit",function(ev){
     ev.preventDefault();
     erro.style.display="none";
@@ -270,6 +308,10 @@ a{color:var(--laranja)}
     if(!img){mostrarErro("Escolha uma opção na autorização de uso de imagem.");return}
     if(!document.getElementById("aceite_regras").checked){mostrarErro("Para continuar, marque que leu e concorda com as regras das aulas.");return}
     if(!document.getElementById("aceite_priv").checked){mostrarErro("Para continuar, marque a concordância com o uso dos dados.");return}
+    if(dois){
+      var ob2=[["aluno_nome_2","o nome do segundo aluno"],["aluno_nascimento_2","a data de nascimento do segundo aluno"],["instrumento_2","o instrumento do segundo aluno"],["dia1_2","o dia da 1ª opção do segundo aluno"],["hora1_2","o horário da 1ª opção do segundo aluno"]];
+      for(var j=0;j<ob2.length;j++){if(!v(ob2[j][0])){mostrarErro("Falta preencher "+ob2[j][1]+".");document.getElementById(ob2[j][0]).focus();return}}
+    }
     var venc=v("venc"); var vn=venc===""?null:parseInt(venc,10);
     if(vn!==null&&(isNaN(vn)||vn<1||vn>31)){mostrarErro("O dia de vencimento deve ser de 1 a 31.");return}
     var conh=v("conheceu"), det=v("conheceu_det"); var como=nul(conh+(det?(conh?" — ":"")+det:""));
@@ -284,8 +326,18 @@ a{color:var(--laranja)}
       inicio_previsto:nul(v("inicio")), vencimento_pref:vn, saude_obs:nul(v("saude")), como_conheceu:como,
       imagem_autorizada:img.value, aceite_regras:true, aceite_privacidade:true
     };
+    var lista=[dados];
+    dados.grupo_familia=null;
+    if(dois){
+      var g=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():null;
+      var d2=JSON.parse(JSON.stringify(dados));
+      d2.aluno_nome=v("aluno_nome_2"); d2.aluno_apelido=nul(v("aluno_apelido_2")); d2.aluno_nascimento=nul(v("aluno_nascimento_2"));
+      d2.instrumento=v("instrumento_2"); d2.tem_instrumento=nul(v("tem_instrumento_2")); d2.nivel=nul(v("nivel_2")); d2.objetivo=nul(v("objetivo_2"));
+      d2.dia_pref1=v("dia1_2"); d2.horario_pref1=v("hora1_2"); d2.dia_pref2=nul(v("dia2_2")); d2.horario_pref2=nul(v("hora2_2"));
+      dados.grupo_familia=g; d2.grupo_familia=g; lista.push(d2);
+    }
     btn.disabled=true; btn.textContent="Enviando...";
-    fetch(URL_API,{method:"POST",headers:{"apikey":CHAVE,"Authorization":"Bearer "+CHAVE,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(dados)})
+    fetch(URL_API,{method:"POST",headers:{"apikey":CHAVE,"Authorization":"Bearer "+CHAVE,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(lista)})
     .then(function(r){
       if(r.ok||r.status===201){
         document.getElementById("formulario").style.display="none";
