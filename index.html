@@ -60,6 +60,7 @@ summary{cursor:pointer;color:var(--preto);font-weight:500}
 a{color:var(--laranja)}
 .btn-sec{background:#fff;color:#141414;border:1.5px solid #141414;border-radius:10px;padding:12px 16px;font:600 15px Inter,sans-serif;cursor:pointer;margin:0 0 20px;width:100%}.btn-sec:hover{border-color:#F26522;color:#F26522}
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 </head>
 <body>
 <header class="topo">
@@ -262,6 +263,8 @@ a{color:var(--laranja)}
   <span class="check">✓</span>
   <h2>Inscrição recebida!</h2>
   <p>Obrigado! Em breve entraremos em contato pelo WhatsApp para confirmar o horário e a data de início das aulas.</p>
+  <button type="button" id="baixarpdf" class="btn-sec" style="max-width:360px;margin:18px auto 0">Baixar cópia em PDF</button>
+  <p class="dica" style="margin-top:8px">Guarde essa cópia com você. Ela fica só no seu aparelho.</p>
 </section>
 
 <p class="rodape"><strong>Construindo sonhos por meio da música.</strong><br>Studio de Música Marcos Lopes · Imperatriz - MA</p>
@@ -290,6 +293,7 @@ a{color:var(--laranja)}
     this.value=s;
   });
 
+  var ultimoEnvio=null;
   var extras=document.getElementById("extras"), tpl=document.getElementById("tpl"), b2=document.getElementById("add2"), contador=1, MAX=8;
   function numeros(){var n=2;extras.querySelectorAll(".extra").forEach(function(fs){fs.querySelector(".tit").textContent="Aluno "+n;n++});
     b2.textContent=extras.children.length?"+ Adicionar mais um aluno":"+ Tenho outro filho(a) para matricular";
@@ -301,6 +305,66 @@ a{color:var(--laranja)}
     numeros(); fs.querySelector("input").focus();
   });
   function vx(n,c){return v(c+"_"+n)}
+
+  function carregarLogo(cb){
+    var im=new Image(); im.onload=function(){try{var c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext("2d").drawImage(im,0,0);cb(c.toDataURL("image/jpeg",0.9),im.naturalWidth,im.naturalHeight)}catch(e){cb(null)}};
+    im.onerror=function(){cb(null)}; im.src="logo.jpg";
+  }
+  function dataBR(d){if(!d)return "";var p=String(d).split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:d}
+  function gerarPDF(){
+    if(!ultimoEnvio||!window.jspdf){mostrarErro("Não foi possível gerar o PDF agora. Tire uma foto ou print desta tela.");return}
+    carregarLogo(function(logo,lw,lh){
+      var J=window.jspdf.jsPDF, doc=new J({unit:"mm",format:"a4"}), W=210, M=16, y=0;
+      doc.setFillColor(20,20,20); doc.rect(0,0,W,38,"F");
+      if(logo){var h=28,w=h*lw/lh; doc.addImage(logo,"JPEG",M,5,w,h)}
+      doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(15);
+      doc.text("Studio de Música Marcos Lopes",W-M,18,{align:"right"});
+      doc.setFont("helvetica","normal"); doc.setFontSize(10); doc.setTextColor(242,101,34);
+      doc.text("Ficha de inscrição",W-M,25,{align:"right"});
+      doc.setDrawColor(242,101,34); doc.setLineWidth(0.8); doc.line(0,38,W,38);
+      y=48; doc.setTextColor(20,20,20);
+      function nova(){if(y>275){doc.addPage();y=20}}
+      function tit(t){nova();y+=3;doc.setFont("helvetica","bold");doc.setFontSize(12);doc.setTextColor(242,101,34);doc.text(t,M,y);y+=2;doc.setDrawColor(229,231,235);doc.setLineWidth(0.3);doc.line(M,y,W-M,y);y+=6;doc.setTextColor(20,20,20)}
+      function lin(k,val){if(!val)return;nova();doc.setFont("helvetica","bold");doc.setFontSize(10);doc.text(k+":",M,y);doc.setFont("helvetica","normal");
+        var t=doc.splitTextToSize(String(val),W-2*M-42);doc.text(t,M+42,y);y+=5.2*t.length+0.8}
+      var q=ultimoEnvio.quando, d0=ultimoEnvio.lista[0];
+      doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(90,90,90);
+      doc.text("Enviada em "+q.toLocaleDateString("pt-BR")+" às "+q.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}),M,y);y+=4;doc.setTextColor(20,20,20);
+      ultimoEnvio.lista.forEach(function(a,i){
+        tit(ultimoEnvio.lista.length>1?"Aluno "+(i+1):"Dados do aluno");
+        lin("Nome",a.aluno_nome);lin("Apelido",a.aluno_apelido);lin("Nascimento",dataBR(a.aluno_nascimento));
+        lin("Instrumento",a.instrumento);lin("Tem o instrumento",a.tem_instrumento);lin("Nível",a.nivel);lin("Objetivo",a.objetivo);
+        lin("1ª opção de horário",a.dia_pref1+" às "+a.horario_pref1);
+        if(a.dia_pref2)lin("2ª opção de horário",a.dia_pref2+" às "+(a.horario_pref2||""));
+      });
+      tit("Responsável");
+      lin("Nome",d0.responsavel_nome);lin("Parentesco",d0.responsavel_parentesco);lin("WhatsApp",d0.whatsapp);lin("E-mail",d0.email);
+      tit("Endereço da aula");
+      lin("Rua e número",d0.endereco_rua);lin("Bairro",d0.endereco_bairro);lin("Cidade",d0.cidade);lin("Complemento",d0.endereco_complemento);
+      tit("Combinado");
+      lin("Início desejado",dataBR(d0.inicio_previsto));
+      lin("Mensalidade","R$ 250,00 por aluno");
+      if(d0.vencimento_pref)lin("Vencimento preferido","dia "+d0.vencimento_pref+" (a confirmar)");
+      lin("Uso de imagem",d0.imagem_autorizada==="sim"?"Autorizado":"Não autorizado");
+      tit("Regras das aulas");
+      var regras=["Aulas particulares de 1 hora, uma vez por semana, em horário fixo reservado para o aluno.",
+        "Reposição: tem direito quem avisar com pelo menos 24 horas de antecedência. Falta sem aviso conta como aula dada. Se faltar à reposição já marcada, não haverá outra.",
+        "Recesso de fim de ano: duas semanas (Natal e Ano Novo); a mensalidade de dezembro é cobrada normalmente.",
+        "Trancamento: não há cobrança enquanto trancada, mas o horário é liberado. Ao voltar, o aluno entra como aluno novo, conforme os horários disponíveis.",
+        "O vencimento é fixo e segue a data da primeira aula. A chave Pix é enviada pelo WhatsApp quando a matrícula for confirmada."];
+      doc.setFontSize(9.5);
+      regras.forEach(function(r){var t=doc.splitTextToSize("• "+r,W-2*M);nova();doc.text(t,M,y);y+=4.8*t.length+1.2});
+      y+=2;nova();doc.setFontSize(9);doc.setTextColor(90,90,90);
+      var t2=doc.splitTextToSize("O responsável declarou ter lido e concordado com as regras das aulas, o valor e a forma de pagamento, e com o uso dos dados para matrícula, contato e cobrança (LGPD).",W-2*M);
+      doc.text(t2,M,y);y+=5*t2.length;
+      nova();doc.setFont("helvetica","bold");doc.setTextColor(20,20,20);doc.text("Construindo sonhos por meio da música.",M,y+4);
+      doc.setFont("helvetica","normal");doc.setTextColor(90,90,90);doc.text("Studio de Música Marcos Lopes · Imperatriz - MA · Instagram @marcoslopes.professor",M,y+9);
+      var nome=(d0.aluno_nome||"aluno").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"");
+      doc.save("Ficha-de-inscricao-"+nome+".pdf");
+    });
+  }
+  document.getElementById("baixarpdf").addEventListener("click",gerarPDF);
+
   f.addEventListener("submit",function(ev){
     ev.preventDefault();
     erro.style.display="none";
@@ -355,6 +419,7 @@ a{color:var(--laranja)}
     fetch(URL_API,{method:"POST",headers:{"apikey":CHAVE,"Authorization":"Bearer "+CHAVE,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(lista)})
     .then(function(r){
       if(r.ok||r.status===201){
+        ultimoEnvio={lista:lista,quando:new Date()};
         document.getElementById("formulario").style.display="none";
         var s=document.getElementById("sucesso"); s.style.display="block"; window.scrollTo({top:0,behavior:"smooth"});
       }else{throw new Error("status "+r.status)}
