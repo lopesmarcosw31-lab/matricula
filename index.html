@@ -352,7 +352,7 @@ a{color:var(--laranja)}
         "Recesso de fim de ano: duas semanas (Natal e Ano Novo); a mensalidade de dezembro é cobrada normalmente.",
         "Trancamento: não há cobrança enquanto trancada, mas o horário é liberado. Ao voltar, o aluno entra como aluno novo, conforme os horários disponíveis.",
         "O vencimento é fixo e segue a data da primeira aula. A chave Pix é enviada pelo WhatsApp quando a matrícula for confirmada."];
-      doc.setFontSize(9.5);
+      doc.setFont("helvetica","normal"); doc.setFontSize(9.5);
       regras.forEach(function(r){var t=doc.splitTextToSize("• "+r,W-2*M);nova();doc.text(t,M,y);y+=4.8*t.length+1.2});
       y+=2;nova();doc.setFontSize(9);doc.setTextColor(90,90,90);
       var t2=doc.splitTextToSize("O responsável declarou ter lido e concordado com as regras das aulas, o valor e a forma de pagamento, e com o uso dos dados para matrícula, contato e cobrança (LGPD).",W-2*M);
