@@ -109,36 +109,39 @@ a{color:var(--laranja)}
     </fieldset>
 
 
+    <div id="extras"></div>
     <button type="button" id="add2" class="btn-sec">+ Tenho outro filho(a) para matricular</button>
-    <fieldset id="aluno2" style="display:none">
-      <legend>Segundo aluno</legend>
-      <p class="dica" style="margin:0 0 12px">O responsável, o endereço e as regras são os mesmos. Preencha só os dados do segundo aluno.</p>
+    <template id="tpl">
+<fieldset class="extra" data-n="{{N}}">
+      <legend class="tit">Aluno {{N}}</legend>
+      <p class="dica" style="margin:0 0 12px">O responsável, o endereço e as regras são os mesmos. Preencha só os dados do aluno.</p>
       <div class="grid">
-        <div class="full"><label for="aluno_nome_2">Nome completo do segundo aluno <span class="req">*</span></label>
-          <input type="text" id="aluno_nome_2" maxlength="120"></div>
-        <div><label for="aluno_apelido_2">Como gosta de ser chamado <span class="op">(opcional)</span></label>
-          <input type="text" id="aluno_apelido_2" maxlength="60"></div>
-        <div><label for="aluno_nascimento_2">Data de nascimento <span class="req">*</span></label>
-          <input type="date" id="aluno_nascimento_2"></div>
-        <div><label for="instrumento_2">Instrumento <span class="req">*</span></label>
-          <select id="instrumento_2"><option value="">Selecione</option><option>Bateria</option><option>Piano/Teclado</option><option>Violão</option><option>Guitarra</option><option>Baixo</option><option>Técnica vocal</option><option>Ukulele</option></select></div>
-        <div><label for="tem_instrumento_2">Tem o instrumento em casa?</label>
-          <select id="tem_instrumento_2"><option value="">Selecione</option><option>Sim</option><option>Não</option><option>Ainda vou providenciar</option></select></div>
-        <div class="full"><label for="nivel_2">Nível atual</label>
-          <select id="nivel_2"><option value="">Selecione</option><option>Nunca toquei</option><option>Iniciante</option><option>Já toco um pouco</option><option>Intermediário</option></select></div>
-        <div class="full"><label for="objetivo_2">O que gosta de ouvir e o que quer aprender? <span class="op">(opcional)</span></label>
-          <textarea id="objetivo_2" maxlength="500"></textarea></div>
-        <div><label for="dia1_2">1ª opção de dia <span class="req">*</span></label>
-          <select id="dia1_2"><option value="">Selecione</option><option>Segunda</option><option>Terça</option><option>Quarta</option><option>Quinta</option><option>Sexta</option></select></div>
-        <div><label for="hora1_2">1ª opção de horário <span class="req">*</span></label>
-          <select id="hora1_2"><option value="">Selecione</option><option>13h</option><option>14h</option><option>15h</option><option>16h</option><option>17h</option><option>18h</option><option>Noite (a combinar)</option></select></div>
-        <div><label for="dia2_2">2ª opção de dia</label>
-          <select id="dia2_2"><option value="">Selecione</option><option>Segunda</option><option>Terça</option><option>Quarta</option><option>Quinta</option><option>Sexta</option></select></div>
-        <div><label for="hora2_2">2ª opção de horário</label>
-          <select id="hora2_2"><option value="">Selecione</option><option>13h</option><option>14h</option><option>15h</option><option>16h</option><option>17h</option><option>18h</option><option>Noite (a combinar)</option></select></div>
+        <div class="full"><label for="aluno_nome_{{N}}">Nome completo do aluno <span class="req">*</span></label>
+          <input type="text" id="aluno_nome_{{N}}" maxlength="120"></div>
+        <div><label for="aluno_apelido_{{N}}">Como gosta de ser chamado <span class="op">(opcional)</span></label>
+          <input type="text" id="aluno_apelido_{{N}}" maxlength="60"></div>
+        <div><label for="aluno_nascimento_{{N}}">Data de nascimento <span class="req">*</span></label>
+          <input type="date" id="aluno_nascimento_{{N}}"></div>
+        <div><label for="instrumento_{{N}}">Instrumento <span class="req">*</span></label>
+          <select id="instrumento_{{N}}"><option value="">Selecione</option><option>Bateria</option><option>Piano/Teclado</option><option>Violão</option><option>Guitarra</option><option>Baixo</option><option>Técnica vocal</option><option>Ukulele</option></select></div>
+        <div><label for="tem_instrumento_{{N}}">Tem o instrumento em casa?</label>
+          <select id="tem_instrumento_{{N}}"><option value="">Selecione</option><option>Sim</option><option>Não</option><option>Ainda vou providenciar</option></select></div>
+        <div class="full"><label for="nivel_{{N}}">Nível atual</label>
+          <select id="nivel_{{N}}"><option value="">Selecione</option><option>Nunca toquei</option><option>Iniciante</option><option>Já toco um pouco</option><option>Intermediário</option></select></div>
+        <div class="full"><label for="objetivo_{{N}}">O que gosta de ouvir e o que quer aprender? <span class="op">(opcional)</span></label>
+          <textarea id="objetivo_{{N}}" maxlength="500"></textarea></div>
+        <div><label for="dia1_{{N}}">1ª opção de dia <span class="req">*</span></label>
+          <select id="dia1_{{N}}"><option value="">Selecione</option><option>Segunda</option><option>Terça</option><option>Quarta</option><option>Quinta</option><option>Sexta</option></select></div>
+        <div><label for="hora1_{{N}}">1ª opção de horário <span class="req">*</span></label>
+          <select id="hora1_{{N}}"><option value="">Selecione</option><option>13h</option><option>14h</option><option>15h</option><option>16h</option><option>17h</option><option>18h</option><option>Noite (a combinar)</option></select></div>
+        <div><label for="dia2_{{N}}">2ª opção de dia</label>
+          <select id="dia2_{{N}}"><option value="">Selecione</option><option>Segunda</option><option>Terça</option><option>Quarta</option><option>Quinta</option><option>Sexta</option></select></div>
+        <div><label for="hora2_{{N}}">2ª opção de horário</label>
+          <select id="hora2_{{N}}"><option value="">Selecione</option><option>13h</option><option>14h</option><option>15h</option><option>16h</option><option>17h</option><option>18h</option><option>Noite (a combinar)</option></select></div>
       </div>
-      <button type="button" id="rem2" class="btn-sec" style="margin-top:12px">Remover segundo aluno</button>
+      <button type="button" class="btn-sec rem" style="margin-top:12px">Remover este aluno</button>
     </fieldset>
+    </template>
 
     <fieldset>
       <legend>Responsável</legend>
@@ -287,11 +290,17 @@ a{color:var(--laranja)}
     this.value=s;
   });
 
-  var dois=false, a2=document.getElementById("aluno2"), b2=document.getElementById("add2");
-  b2.addEventListener("click",function(){dois=true;a2.style.display="";b2.style.display="none";document.getElementById("aluno_nome_2").focus()});
-  document.getElementById("rem2").addEventListener("click",function(){dois=false;a2.style.display="none";b2.style.display="";
-    a2.querySelectorAll("input,select,textarea").forEach(function(e){e.value=""})});
-
+  var extras=document.getElementById("extras"), tpl=document.getElementById("tpl"), b2=document.getElementById("add2"), contador=1, MAX=8;
+  function numeros(){var n=2;extras.querySelectorAll(".extra").forEach(function(fs){fs.querySelector(".tit").textContent="Aluno "+n;n++});
+    b2.textContent=extras.children.length?"+ Adicionar mais um aluno":"+ Tenho outro filho(a) para matricular";
+    b2.style.display=(extras.children.length+1>=MAX)?"none":""}
+  b2.addEventListener("click",function(){
+    contador++; var h=tpl.innerHTML.replace(/\{\{N\}\}/g,String(contador));
+    var w=document.createElement("div"); w.innerHTML=h; var fs=w.firstElementChild; extras.appendChild(fs);
+    fs.querySelector(".rem").addEventListener("click",function(){extras.removeChild(fs);numeros()});
+    numeros(); fs.querySelector("input").focus();
+  });
+  function vx(n,c){return v(c+"_"+n)}
   f.addEventListener("submit",function(ev){
     ev.preventDefault();
     erro.style.display="none";
@@ -308,8 +317,10 @@ a{color:var(--laranja)}
     if(!img){mostrarErro("Escolha uma opção na autorização de uso de imagem.");return}
     if(!document.getElementById("aceite_regras").checked){mostrarErro("Para continuar, marque que leu e concorda com as regras das aulas.");return}
     if(!document.getElementById("aceite_priv").checked){mostrarErro("Para continuar, marque a concordância com o uso dos dados.");return}
-    if(dois){
-      var ob2=[["aluno_nome_2","o nome do segundo aluno"],["aluno_nascimento_2","a data de nascimento do segundo aluno"],["instrumento_2","o instrumento do segundo aluno"],["dia1_2","o dia da 1ª opção do segundo aluno"],["hora1_2","o horário da 1ª opção do segundo aluno"]];
+    var exs=extras.querySelectorAll(".extra");
+    for(var k=0;k<exs.length;k++){
+      var n=exs[k].getAttribute("data-n"), ordem=k+2;
+      var ob2=[["aluno_nome_"+n,"o nome do aluno "+ordem],["aluno_nascimento_"+n,"a data de nascimento do aluno "+ordem],["instrumento_"+n,"o instrumento do aluno "+ordem],["dia1_"+n,"o dia da 1ª opção do aluno "+ordem],["hora1_"+n,"o horário da 1ª opção do aluno "+ordem]];
       for(var j=0;j<ob2.length;j++){if(!v(ob2[j][0])){mostrarErro("Falta preencher "+ob2[j][1]+".");document.getElementById(ob2[j][0]).focus();return}}
     }
     var venc=v("venc"); var vn=venc===""?null:parseInt(venc,10);
@@ -328,13 +339,17 @@ a{color:var(--laranja)}
     };
     var lista=[dados];
     dados.grupo_familia=null;
-    if(dois){
+    if(exs.length){
       var g=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():null;
-      var d2=JSON.parse(JSON.stringify(dados));
-      d2.aluno_nome=v("aluno_nome_2"); d2.aluno_apelido=nul(v("aluno_apelido_2")); d2.aluno_nascimento=nul(v("aluno_nascimento_2"));
-      d2.instrumento=v("instrumento_2"); d2.tem_instrumento=nul(v("tem_instrumento_2")); d2.nivel=nul(v("nivel_2")); d2.objetivo=nul(v("objetivo_2"));
-      d2.dia_pref1=v("dia1_2"); d2.horario_pref1=v("hora1_2"); d2.dia_pref2=nul(v("dia2_2")); d2.horario_pref2=nul(v("hora2_2"));
-      dados.grupo_familia=g; d2.grupo_familia=g; lista.push(d2);
+      dados.grupo_familia=g;
+      for(var m=0;m<exs.length;m++){
+        var nn=exs[m].getAttribute("data-n");
+        var d2=JSON.parse(JSON.stringify(dados));
+        d2.aluno_nome=v("aluno_nome_"+nn); d2.aluno_apelido=nul(v("aluno_apelido_"+nn)); d2.aluno_nascimento=nul(v("aluno_nascimento_"+nn));
+        d2.instrumento=v("instrumento_"+nn); d2.tem_instrumento=nul(v("tem_instrumento_"+nn)); d2.nivel=nul(v("nivel_"+nn)); d2.objetivo=nul(v("objetivo_"+nn));
+        d2.dia_pref1=v("dia1_"+nn); d2.horario_pref1=v("hora1_"+nn); d2.dia_pref2=nul(v("dia2_"+nn)); d2.horario_pref2=nul(v("hora2_"+nn));
+        d2.grupo_familia=g; lista.push(d2);
+      }
     }
     btn.disabled=true; btn.textContent="Enviando...";
     fetch(URL_API,{method:"POST",headers:{"apikey":CHAVE,"Authorization":"Bearer "+CHAVE,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(lista)})
