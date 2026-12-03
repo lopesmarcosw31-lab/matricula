@@ -1,7 +1,7 @@
 name: Aviso de nova inscricao
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "0 21 * * *"   # 18h de Brasilia
   workflow_dispatch:
 jobs:
   avisar:
