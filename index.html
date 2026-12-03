@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha de Inscrição – Studio de Música Marcos Lopes</title>
+<meta name="description" content="Ficha de inscrição para aulas particulares de música do Studio de Música Marcos Lopes.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--preto:#141414;--laranja:#F26522;--branco:#FFFFFF;--cinza:#E5E7EB;--texto:#1f2328;--suave:#6b7280}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--texto);background:var(--branco);line-height:1.55}
+.topo{background:var(--preto);padding:28px 16px 30px;text-align:center}
+.topo img{display:block;width:100%;max-width:460px;height:auto;margin:0 auto;border-radius:14px}
+.marca{font-family:"Playfair Display",Georgia,serif;font-weight:700;color:#fff;font-size:clamp(1.45rem,5.2vw,2rem);margin:22px 0 0;letter-spacing:.01em}
+.marca span{color:var(--laranja)}
+.linha{width:64px;height:2px;background:var(--laranja);margin:14px auto 12px;border:0}
+.sub{color:#cfd3d9;font-size:.92rem;margin:0}
+main{max-width:720px;margin:0 auto;padding:30px 16px 60px}
+h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.6rem,5vw,2.1rem);margin:0 0 6px;color:var(--preto)}
+.intro{color:var(--suave);margin:0 0 26px}
+fieldset{border:0;border-top:1px solid var(--cinza);padding:22px 0 6px;margin:0 0 6px}
+legend{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:1.2rem;color:var(--preto);padding:0 12px 0 0;display:flex;align-items:center;gap:10px}
+legend::before{content:"";display:inline-block;width:22px;height:2px;background:var(--laranja)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.full{grid-column:1/-1}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:.86rem;font-weight:500;margin-bottom:5px;color:var(--preto)}
+label .op{color:var(--suave);font-weight:400}
+label .req{color:var(--laranja)}
+input[type=text],input[type=tel],input[type=email],input[type=date],input[type=number],select,textarea{width:100%;font:inherit;font-size:1rem;color:var(--texto);background:#fff;border:1px solid #cdd1d7;border-radius:10px;padding:11px 12px;min-height:46px;appearance:none;-webkit-appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23141414' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+textarea{min-height:92px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--laranja);outline-offset:1px;border-color:var(--laranja)}
+.dica{font-size:.8rem;color:var(--suave);margin:5px 0 0}
+.caixa{background:rgba(229,231,235,.45);border:1px solid var(--cinza);border-radius:12px;padding:14px 16px;margin:6px 0 14px;font-size:.93rem}
+.caixa h3{font-family:"Playfair Display",Georgia,serif;font-size:1rem;margin:0 0 6px;color:var(--preto)}
+.caixa ul{margin:6px 0 0;padding-left:20px}
+.caixa li{margin:4px 0}
+.valor{font-weight:600;color:var(--preto)}
+.opcao{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:.93rem;font-weight:400;cursor:pointer}
+.opcao input{margin-top:3px;width:20px;height:20px;accent-color:var(--laranja);flex:none}
+.radios{display:flex;flex-direction:column;gap:2px}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+button{width:100%;font:inherit;font-weight:600;font-size:1.05rem;color:#fff;background:var(--laranja);border:0;border-radius:12px;padding:15px 18px;cursor:pointer;margin-top:14px}
+button:hover{filter:brightness(.95)}
+button:disabled{opacity:.6;cursor:wait}
+.erro{display:none;background:#fdecea;border:1px solid #f5c2bd;color:#8a1f11;border-radius:10px;padding:12px 14px;margin-top:14px;font-size:.92rem}
+.ok{display:none;text-align:center;padding:34px 10px}
+.ok h2{font-family:"Playfair Display",Georgia,serif;font-size:1.7rem;margin:10px 0 8px;color:var(--preto)}
+.ok .check{width:56px;height:56px;border-radius:50%;background:var(--laranja);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:1.8rem}
+.rodape{text-align:center;color:var(--suave);font-size:.85rem;margin-top:34px}
+.rodape strong{font-family:"Playfair Display",Georgia,serif;color:var(--preto);font-weight:600}
+details{margin:8px 0 0;font-size:.85rem;color:var(--suave)}
+summary{cursor:pointer;color:var(--preto);font-weight:500}
+a{color:var(--laranja)}
+</style>
+</head>
+<body>
+<header class="topo">
+  <img src="logo.jpg" alt="Marcos Lopes – Aulas de Música" width="1000" height="408">
+  <p class="marca">Studio de <span>Música</span> Marcos Lopes</p>
+  <hr class="linha">
+  <p class="sub">Aulas particulares de música na casa do aluno</p>
+</header>
+
+<main>
+<div id="formulario">
+  <h1>Ficha de inscrição</h1>
+  <p class="intro">Preencha os dados abaixo. Depois do envio, entraremos em contato pelo WhatsApp para confirmar o horário e a data de início das aulas.</p>
+
+  <form id="ficha" novalidate>
+    <input class="hp" type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <fieldset>
+      <legend>Dados do aluno</legend>
+      <div class="grid">
+        <div class="full"><label for="aluno_nome">Nome completo do aluno <span class="req">*</span></label>
+          <input type="text" id="aluno_nome" maxlength="120" autocomplete="name" required></div>
+        <div><label for="aluno_apelido">Como o aluno gosta de ser chamado <span class="op">(opcional)</span></label>
+          <input type="text" id="aluno_apelido" maxlength="60"></div>
+        <div><label for="aluno_nascimento">Data de nascimento <span class="req">*</span></label>
+          <input type="date" id="aluno_nascimento" required></div>
+        <div><label for="instrumento">Instrumento <span class="req">*</span></label>
+          <select id="instrumento" required>
+            <option value="">Selecione</option>
+            <option>Bateria</option><option>Piano/Teclado</option><option>Violão</option>
+            <option>Guitarra</option><option>Baixo</option><option>Técnica vocal</option><option>Ukulele</option>
+          </select></div>
+        <div><label for="tem_instrumento">Tem o instrumento em casa?</label>
+          <select id="tem_instrumento">
+            <option value="">Selecione</option>
+            <option>Sim</option><option>Não</option><option>Ainda vou providenciar</option>
+          </select></div>
+        <div class="full"><label for="nivel">Nível atual</label>
+          <select id="nivel">
+            <option value="">Selecione</option>
+            <option>Nunca toquei</option><option>Iniciante</option><option>Já toco um pouco</option><option>Intermediário</option>
+          </select></div>
+        <div class="full"><label for="objetivo">O que gosta de ouvir e o que quer aprender? <span class="op">(opcional)</span></label>
+          <textarea id="objetivo" maxlength="500" placeholder="Ex.: gosto de rock e quero tocar minhas músicas favoritas"></textarea>
+          <p class="dica">Usamos o gosto musical do aluno para montar as aulas.</p></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Responsável</legend>
+      <label class="opcao" for="proprio"><input type="checkbox" id="proprio"><span>O aluno é adulto e está preenchendo os próprios dados</span></label>
+      <div class="grid">
+        <div class="full"><label for="responsavel_nome">Nome do responsável <span class="req">*</span></label>
+          <input type="text" id="responsavel_nome" maxlength="120" autocomplete="off" required></div>
+        <div><label for="parentesco">Parentesco</label>
+          <select id="parentesco">
+            <option value="">Selecione</option>
+            <option>Mãe</option><option>Pai</option><option>Avó/Avô</option><option>Outro responsável</option><option>O próprio aluno</option>
+          </select></div>
+        <div><label for="responsavel_apelido">Como prefere ser chamado(a) <span class="op">(opcional)</span></label>
+          <input type="text" id="responsavel_apelido" maxlength="60"></div>
+        <div><label for="whatsapp">WhatsApp com DDD <span class="req">*</span></label>
+          <input type="tel" id="whatsapp" inputmode="tel" maxlength="20" placeholder="(99) 99999-9999" autocomplete="tel" required></div>
+        <div><label for="email">E-mail <span class="op">(opcional)</span></label>
+          <input type="email" id="email" maxlength="120" autocomplete="email"></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Endereço da aula</legend>
+      <p class="dica" style="margin:0 0 12px">As aulas acontecem na casa do aluno. Informe onde o professor deve ir.</p>
+      <div class="grid">
+        <div class="full"><label for="endereco_rua">Rua e número <span class="req">*</span></label>
+          <input type="text" id="endereco_rua" maxlength="160" autocomplete="street-address" required></div>
+        <div><label for="endereco_bairro">Bairro</label>
+          <input type="text" id="endereco_bairro" maxlength="80"></div>
+        <div><label for="cidade">Cidade</label>
+          <input type="text" id="cidade" maxlength="80" value="Imperatriz - MA"></div>
+        <div class="full"><label for="endereco_complemento">Complemento ou ponto de referência <span class="op">(opcional)</span></label>
+          <input type="text" id="endereco_complemento" maxlength="160" placeholder="Condomínio, bloco, apto, próximo a..."></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Horário das aulas</legend>
+      <p class="dica" style="margin:0 0 12px">Uma aula por semana, com 1 hora de duração, de segunda a sexta. O horário final depende da disponibilidade do professor e será confirmado com você.</p>
+      <div class="grid">
+        <div><label for="dia1">1ª opção de dia <span class="req">*</span></label>
+          <select id="dia1" required><option value="">Selecione</option><option>Segunda</option><option>Terça</option><option>Quarta</option><option>Quinta</option><option>Sexta</option></select></div>
+        <div><label for="hora1">1ª opção de horário <span class="req">*</span></label>
+          <select id="hora1" required><option value="">Selecione</option><option>13h</option><option>14h</option><option>15h</option><option>16h</option><option>17h</option><option>18h</option><option>Noite (a combinar)</option></select></div>
+        <div><label for="dia2">2ª opção de dia</label>
+          <select id="dia2"><option value="">Selecione</option><option>Segunda</option><option>Terça</option><option>Quarta</option><option>Quinta</option><option>Sexta</option></select></div>
+        <div><label for="hora2">2ª opção de horário</label>
+          <select id="hora2"><option value="">Selecione</option><option>13h</option><option>14h</option><option>15h</option><option>16h</option><option>17h</option><option>18h</option><option>Noite (a combinar)</option></select></div>
+        <div class="full"><label for="inicio">Data desejada para começar <span class="op">(opcional)</span></label>
+          <input type="date" id="inicio"></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Valor e pagamento</legend>
+      <div class="caixa">
+        <p style="margin:0">Mensalidade: <span class="valor">R$ 250,00</span></p>
+        <ul>
+          <li>O vencimento é fixo e segue a data da primeira aula.</li>
+          <li>A chave Pix é enviada pelo WhatsApp quando a matrícula for confirmada.</li>
+        </ul>
+      </div>
+      <div class="grid">
+        <div class="full"><label for="venc">Prefere outro dia de vencimento? <span class="op">(opcional)</span></label>
+          <input type="number" id="venc" min="1" max="31" inputmode="numeric" placeholder="Dia do mês (1 a 31)">
+          <p class="dica">Se preencher, combinamos com você na confirmação.</p></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Informações importantes</legend>
+      <div class="grid">
+        <div class="full"><label for="saude">Alguma observação que ajude o professor? <span class="op">(opcional)</span></label>
+          <textarea id="saude" maxlength="600" placeholder="Ex.: alergias, necessidades especiais, cuidados com o aluno"></textarea>
+          <p class="dica">Preencha só se quiser. Essa informação é usada apenas para cuidar melhor do aluno nas aulas.</p></div>
+        <div><label for="conheceu">Como conheceu o Studio?</label>
+          <select id="conheceu"><option value="">Selecione</option><option>Instagram</option><option>Indicação</option><option>Google</option><option>Outro</option></select></div>
+        <div><label for="conheceu_det">Detalhe <span class="op">(opcional)</span></label>
+          <input type="text" id="conheceu_det" maxlength="100" placeholder="Ex.: quem indicou"></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Regras das aulas</legend>
+      <div class="caixa">
+        <ul>
+          <li>As aulas são particulares, com 1 hora, uma vez por semana, em horário fixo reservado para o aluno.</li>
+          <li>O local da aula deve ser de fácil acesso. O aluno deve estar com roupa adequada e levar caderno e lápis ou caneta.</li>
+          <li><strong>Reposição:</strong> tem direito à reposição quem avisar com pelo menos 24 horas de antecedência. Falta sem aviso conta como aula dada. A data da reposição é combinada com o professor, conforme a disponibilidade dele. Se faltar à aula de reposição já marcada, não haverá outra.</li>
+          <li><strong>Recesso de fim de ano:</strong> há duas semanas de recesso (Natal e Ano Novo) e a mensalidade de dezembro é cobrada normalmente.</li>
+          <li><strong>Trancamento:</strong> enquanto a matrícula estiver trancada não há cobrança, mas o horário é liberado. Ao voltar, o aluno entra como aluno novo, conforme os horários disponíveis.</li>
+        </ul>
+      </div>
+      <label class="opcao" for="aceite_regras"><input type="checkbox" id="aceite_regras" required><span>Li e concordo com as regras das aulas e com o valor e a forma de pagamento. <span class="req">*</span></span></label>
+
+      <div style="margin-top:14px">
+        <label style="margin-bottom:4px">Autorização de uso de imagem <span class="req">*</span></label>
+        <p class="dica" style="margin:0 0 6px">Fotos e vídeos do aluno nas aulas podem ser usados na divulgação do Studio (Instagram, por exemplo). Só usamos com a sua autorização.</p>
+        <div class="radios">
+          <label class="opcao" for="img_sim"><input type="radio" name="imagem" id="img_sim" value="sim" required><span>Autorizo o uso de imagem e vídeo do aluno na divulgação do Studio.</span></label>
+          <label class="opcao" for="img_nao"><input type="radio" name="imagem" id="img_nao" value="nao"><span>Não autorizo.</span></label>
+        </div>
+      </div>
+
+      <label class="opcao" for="aceite_priv"><input type="checkbox" id="aceite_priv" required><span>Concordo que o Studio use os dados desta ficha para matrícula, contato e cobrança, conforme a LGPD. <span class="req">*</span></span></label>
+      <details>
+        <summary>Como seus dados são tratados</summary>
+        <p>Os dados são usados somente para matrícula, organização das aulas, contato com a família e cobrança das mensalidades. Não vendemos nem compartilhamos com terceiros para marketing. Você pode pedir a exclusão a qualquer momento pelo e-mail lopesmarcosw31@gmail.com ou pelo Instagram @marcoslopes.professor, e atendemos em até 15 dias.</p>
+      </details>
+    </fieldset>
+
+    <button type="submit" id="enviar">Enviar inscrição</button>
+    <div class="erro" id="erro" role="alert"></div>
+  </form>
+</div>
+
+<section class="ok" id="sucesso" aria-live="polite">
+  <span class="check">✓</span>
+  <h2>Inscrição recebida!</h2>
+  <p>Obrigado! Em breve entraremos em contato pelo WhatsApp para confirmar o horário e a data de início das aulas.</p>
+</section>
+
+<p class="rodape"><strong>Construindo sonhos por meio da música.</strong><br>Studio de Música Marcos Lopes · Imperatriz - MA</p>
+</main>
+
+<script>
+(function(){
+  var URL_API="https://yoyfptymvdylngofjtat.supabase.co/rest/v1/inscricoes";
+  var CHAVE="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlveWZwdHltdmR5bG5nb2ZqdGF0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2NTg4MzAsImV4cCI6MjExMTIzNDgzMH0.eSSQqVquRq1k2KRtx1dnHdfE83tmmButb1jZgpVkUMY";
+  var f=document.getElementById("ficha"), erro=document.getElementById("erro"), btn=document.getElementById("enviar");
+  function v(id){var e=document.getElementById(id);return e?(e.value||"").trim():""}
+  function nul(s){return s===""?null:s}
+  function mostrarErro(msg){erro.textContent=msg;erro.style.display="block";erro.scrollIntoView({behavior:"smooth",block:"center"})}
+
+  document.getElementById("proprio").addEventListener("change",function(){
+    var r=document.getElementById("responsavel_nome"), p=document.getElementById("parentesco");
+    if(this.checked){r.value=v("aluno_nome");p.value="O próprio aluno"}
+    else{if(p.value==="O próprio aluno")p.value="";}
+  });
+  document.getElementById("aluno_nome").addEventListener("input",function(){
+    if(document.getElementById("proprio").checked){document.getElementById("responsavel_nome").value=this.value}
+  });
+  document.getElementById("whatsapp").addEventListener("input",function(){
+    var d=this.value.replace(/\D/g,"").slice(0,11), s=d;
+    if(d.length>2)s="("+d.slice(0,2)+") "+d.slice(2,d.length>10?7:6)+(d.length>(d.length>10?7:6)?"-"+d.slice(d.length>10?7:6):"");
+    this.value=s;
+  });
+
+  f.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    erro.style.display="none";
+    if(v("website")!==""){return}                       // robô
+    var obrig=[["aluno_nome","o nome do aluno"],["aluno_nascimento","a data de nascimento"],["instrumento","o instrumento"],
+      ["responsavel_nome","o nome do responsável"],["whatsapp","o WhatsApp"],["endereco_rua","o endereço da aula"],
+      ["dia1","o dia da 1ª opção"],["hora1","o horário da 1ª opção"]];
+    for(var i=0;i<obrig.length;i++){
+      if(!v(obrig[i][0])){mostrarErro("Falta preencher "+obrig[i][1]+".");document.getElementById(obrig[i][0]).focus();return}
+    }
+    if(v("whatsapp").replace(/\D/g,"").length<10){mostrarErro("Confira o WhatsApp: informe o DDD e o número.");document.getElementById("whatsapp").focus();return}
+    var em=v("email"); if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){mostrarErro("Confira o e-mail informado.");document.getElementById("email").focus();return}
+    var img=document.querySelector('input[name="imagem"]:checked');
+    if(!img){mostrarErro("Escolha uma opção na autorização de uso de imagem.");return}
+    if(!document.getElementById("aceite_regras").checked){mostrarErro("Para continuar, marque que leu e concorda com as regras das aulas.");return}
+    if(!document.getElementById("aceite_priv").checked){mostrarErro("Para continuar, marque a concordância com o uso dos dados.");return}
+    var venc=v("venc"); var vn=venc===""?null:parseInt(venc,10);
+    if(vn!==null&&(isNaN(vn)||vn<1||vn>31)){mostrarErro("O dia de vencimento deve ser de 1 a 31.");return}
+    var conh=v("conheceu"), det=v("conheceu_det"); var como=nul(conh+(det?(conh?" — ":"")+det:""));
+
+    var dados={
+      aluno_nome:v("aluno_nome"), aluno_apelido:nul(v("aluno_apelido")), aluno_nascimento:nul(v("aluno_nascimento")),
+      instrumento:v("instrumento"), tem_instrumento:nul(v("tem_instrumento")), nivel:nul(v("nivel")), objetivo:nul(v("objetivo")),
+      responsavel_nome:v("responsavel_nome"), responsavel_parentesco:nul(v("parentesco")), responsavel_apelido:nul(v("responsavel_apelido")),
+      whatsapp:v("whatsapp"), email:nul(em),
+      endereco_rua:v("endereco_rua"), endereco_bairro:nul(v("endereco_bairro")), endereco_complemento:nul(v("endereco_complemento")), cidade:nul(v("cidade")),
+      dia_pref1:v("dia1"), horario_pref1:v("hora1"), dia_pref2:nul(v("dia2")), horario_pref2:nul(v("hora2")),
+      inicio_previsto:nul(v("inicio")), vencimento_pref:vn, saude_obs:nul(v("saude")), como_conheceu:como,
+      imagem_autorizada:img.value, aceite_regras:true, aceite_privacidade:true
+    };
+    btn.disabled=true; btn.textContent="Enviando...";
+    fetch(URL_API,{method:"POST",headers:{"apikey":CHAVE,"Authorization":"Bearer "+CHAVE,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(dados)})
+    .then(function(r){
+      if(r.ok||r.status===201){
+        document.getElementById("formulario").style.display="none";
+        var s=document.getElementById("sucesso"); s.style.display="block"; window.scrollTo({top:0,behavior:"smooth"});
+      }else{throw new Error("status "+r.status)}
+    })
+    .catch(function(){
+      btn.disabled=false; btn.textContent="Enviar inscrição";
+      mostrarErro("Não foi possível enviar agora. Confira sua conexão e tente de novo. Se continuar, fale conosco pelo Instagram @marcoslopes.professor.");
+    });
+  });
+})();
+</script>
+</body>
+</html>
