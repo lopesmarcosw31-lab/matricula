@@ -31,8 +31,20 @@ m.set_content(
     "Para ver os dados: Supabase > projeto studio-marcos-lopes > tabela inscricoes.\n"
     "https://supabase.com/dashboard/project/yoyfptymvdylngofjtat/editor\n\n"
     "Lembrete: nada é enviado ao aluno ou responsável sem o OK do Marcos.")
-with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context()) as s:
-    s.login(os.environ["GMAIL_USER"], os.environ["GMAIL_APP_PASSWORD"].replace(" ", ""))
-    s.send_message(m)
+import re
+usr = os.environ["GMAIL_USER"].strip()
+pwd = re.sub(r"\s", "", os.environ["GMAIL_APP_PASSWORD"])
+print("tamanho da senha:", len(pwd), "| usuario ok:", "@" in usr)
+ultimo = None
+for modo in ("ssl465", "tls587"):
+    try:
+        if modo == "ssl465":
+            srv = smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30, context=ssl.create_default_context())
+        else:
+            srv = smtplib.SMTP("smtp.gmail.com", 587, timeout=30); srv.starttls(context=ssl.create_default_context())
+        srv.login(usr, pwd); srv.send_message(m); srv.quit(); ultimo = None; break
+    except Exception as e:
+        ultimo = e; print("falhou", modo, type(e).__name__, str(e)[:120])
+if ultimo: raise ultimo
 json.dump({"total": total}, open(ESTADO, "w"))   # só grava depois de enviar
 print("aviso enviado", novas)
