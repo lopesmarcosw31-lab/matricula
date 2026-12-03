@@ -14,11 +14,11 @@ total = r[0]["total"] if isinstance(r, list) else r["total"]
 try:
     antes = json.load(open(ESTADO))["total"]
 except Exception:
-    antes = None   # primeira execução: só grava
+    antes = 0   # primeira execução: conta tudo como novo
 
 os.makedirs("state", exist_ok=True)
-json.dump({"total": total}, open(ESTADO, "w"))
-if antes is None or total <= antes:
+if total <= antes:
+    json.dump({"total": total}, open(ESTADO, "w"))
     print("sem novidades", antes, total); raise SystemExit
 
 novas = total - antes
@@ -34,4 +34,5 @@ m.set_content(
 with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context()) as s:
     s.login(os.environ["GMAIL_USER"], os.environ["GMAIL_APP_PASSWORD"].replace(" ", ""))
     s.send_message(m)
+json.dump({"total": total}, open(ESTADO, "w"))   # só grava depois de enviar
 print("aviso enviado", novas)

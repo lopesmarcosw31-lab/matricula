@@ -12,8 +12,8 @@ jobs:
         uses: actions/cache@v4
         with:
           path: state/total.json
-          key: inscricoes-total-${{ github.run_id }}
-          restore-keys: inscricoes-total-
+          key: inscricoes-total-v2-${{ github.run_id }}
+          restore-keys: inscricoes-total-v2-
       - run: python3 aviso/aviso.py
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
