@@ -8,57 +8,61 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--preto:#141414;--laranja:#F26522;--branco:#FFFFFF;--cinza:#E5E7EB;--texto:#1f2328;--suave:#6b7280}
+:root{--fundo:#131313;--card:#201f1f;--campo:#2a2a2a;--borda:rgba(89,65,56,.55);--texto:#e5e2e1;--suave:#e1bfb3;--laranja:#F26522;--preto:#e5e2e1}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--texto);background:var(--branco);line-height:1.55}
-.topo{background:var(--preto);padding:28px 16px 30px;text-align:center}
-.topo img{display:block;width:100%;max-width:460px;height:auto;margin:0 auto;border-radius:14px}
-.marca{font-family:"Playfair Display",Georgia,serif;font-weight:700;color:#fff;font-size:clamp(1.45rem,5.2vw,2rem);margin:22px 0 0;letter-spacing:.01em}
+html{-webkit-text-size-adjust:100%;color-scheme:dark}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--texto);background:var(--fundo);line-height:1.55}
+.topo{background:#1c1b1b;border-bottom:1px solid var(--borda);padding:24px 16px 26px;text-align:center}
+.topo img{display:block;width:100%;max-width:420px;height:auto;margin:0 auto;border-radius:14px}
+.marca{font-weight:700;color:#fff;font-size:clamp(1.3rem,5vw,1.8rem);margin:20px 0 0;letter-spacing:-.01em}
 .marca span{color:var(--laranja)}
 .linha{width:64px;height:2px;background:var(--laranja);margin:14px auto 12px;border:0}
-.sub{color:#cfd3d9;font-size:.92rem;margin:0}
-main{max-width:720px;margin:0 auto;padding:30px 16px 60px}
-h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.6rem,5vw,2.1rem);margin:0 0 6px;color:var(--preto)}
-.intro{color:var(--suave);margin:0 0 26px}
-fieldset{border:0;border-top:1px solid var(--cinza);padding:22px 0 6px;margin:0 0 6px}
-legend{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:1.2rem;color:var(--preto);padding:0 12px 0 0;display:flex;align-items:center;gap:10px}
-legend::before{content:"";display:inline-block;width:22px;height:2px;background:var(--laranja)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.sub{color:var(--suave);font-size:.92rem;margin:0}
+main{max-width:640px;margin:0 auto;padding:26px 16px 60px}
+h1{font-weight:700;font-size:clamp(1.7rem,6vw,2.1rem);letter-spacing:-.02em;margin:0 0 6px;color:var(--texto)}
+.intro{color:var(--suave);margin:0 0 22px}
+fieldset{background:var(--card);border:1px solid var(--borda);border-radius:14px;padding:20px 18px 12px;margin:0 0 18px;min-width:0}
+legend{font-weight:600;font-size:1.2rem;color:var(--texto);padding:0 8px;display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
+legend::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--laranja)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin-bottom:8px}
 .full{grid-column:1/-1}
 @media(max-width:560px){.grid{grid-template-columns:1fr}}
-label{display:block;font-size:.86rem;font-weight:500;margin-bottom:5px;color:var(--preto)}
-label .op{color:var(--suave);font-weight:400}
+label{display:block;font-size:.88rem;font-weight:500;margin-bottom:6px;color:var(--suave)}
+label .op{color:#a88a7f;font-weight:400}
 label .req{color:var(--laranja)}
-input[type=text],input[type=tel],input[type=email],input[type=date],input[type=number],select,textarea{width:100%;font:inherit;font-size:1rem;color:var(--texto);background:#fff;border:1px solid #cdd1d7;border-radius:10px;padding:11px 12px;min-height:46px;appearance:none;-webkit-appearance:none}
-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23141414' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
-textarea{min-height:92px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--laranja);outline-offset:1px;border-color:var(--laranja)}
-.dica{font-size:.8rem;color:var(--suave);margin:5px 0 0}
-.caixa{background:rgba(229,231,235,.45);border:1px solid var(--cinza);border-radius:12px;padding:14px 16px;margin:6px 0 14px;font-size:.93rem}
-.caixa h3{font-family:"Playfair Display",Georgia,serif;font-size:1rem;margin:0 0 6px;color:var(--preto)}
+input[type=text],input[type=tel],input[type=email],input[type=date],input[type=number],select,textarea{width:100%;font:inherit;font-size:1rem;color:var(--texto);background:var(--campo);border:1px solid var(--borda);border-radius:10px;padding:11px 14px;min-height:48px;appearance:none;-webkit-appearance:none}
+input::placeholder,textarea::placeholder{color:#a88a7f}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23e1bfb3' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+select option{background:#2a2a2a;color:#e5e2e1}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(242,101,34,.4);outline-offset:0;border-color:var(--laranja)}
+input[type=date]{color-scheme:dark}
+.dica{font-size:.8rem;color:var(--suave);margin:6px 0 0}
+.caixa{background:#1c1b1b;border:1px solid var(--borda);border-radius:12px;padding:14px 16px;margin:6px 0 14px;font-size:.93rem;color:var(--suave)}
+.caixa h3{font-size:1rem;margin:0 0 6px;color:var(--texto)}
 .caixa ul{margin:6px 0 0;padding-left:20px}
-.caixa li{margin:4px 0}
-.valor{font-weight:600;color:var(--preto)}
-.opcao{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:.93rem;font-weight:400;cursor:pointer}
-.opcao input{margin-top:3px;width:20px;height:20px;accent-color:var(--laranja);flex:none}
+.caixa li{margin:6px 0}
+.caixa strong{color:var(--texto)}
+.valor{font-weight:700;color:#ffb599}
+.opcao{display:flex;gap:12px;align-items:flex-start;margin:12px 0;font-size:.93rem;font-weight:400;cursor:pointer;color:var(--texto)}
+.opcao input{margin-top:2px;width:20px;height:20px;accent-color:var(--laranja);flex:none}
 .radios{display:flex;flex-direction:column;gap:2px}
 .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
 button{width:100%;font:inherit;font-weight:600;font-size:1.05rem;color:#fff;background:var(--laranja);border:0;border-radius:12px;padding:15px 18px;cursor:pointer;margin-top:14px}
-button:hover{filter:brightness(.95)}
+button:hover{filter:brightness(1.07)}
 button:disabled{opacity:.6;cursor:wait}
-.erro{display:none;background:#fdecea;border:1px solid #f5c2bd;color:#8a1f11;border-radius:10px;padding:12px 14px;margin-top:14px;font-size:.92rem}
-.ok{display:none;text-align:center;padding:34px 10px}
-.ok h2{font-family:"Playfair Display",Georgia,serif;font-size:1.7rem;margin:10px 0 8px;color:var(--preto)}
+.erro{display:none;background:#3b1512;border:1px solid #93000a;color:#ffdad6;border-radius:10px;padding:12px 14px;margin-top:14px;font-size:.92rem}
+.ok{display:none;text-align:center;padding:30px 4px}
+.ok h2{font-size:1.7rem;font-weight:700;margin:10px 0 8px;color:var(--texto)}
 .ok .check{width:56px;height:56px;border-radius:50%;background:var(--laranja);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:1.8rem}
 .rodape{text-align:center;color:var(--suave);font-size:.85rem;margin-top:34px}
-.rodape strong{font-family:"Playfair Display",Georgia,serif;color:var(--preto);font-weight:600}
+.rodape strong{color:var(--texto);font-weight:600}
 details{margin:8px 0 0;font-size:.85rem;color:var(--suave)}
-summary{cursor:pointer;color:var(--preto);font-weight:500}
+summary{cursor:pointer;color:var(--texto);font-weight:500}
 a{color:var(--laranja)}
-.btn-sec{background:#fff;color:#141414;border:1.5px solid #141414;border-radius:10px;padding:12px 16px;font:600 15px Inter,sans-serif;cursor:pointer;margin:0 0 20px;width:100%}.btn-sec:hover{border-color:#F26522;color:#F26522}
+.btn-sec{background:transparent;color:var(--laranja);border:2px solid var(--laranja);border-radius:12px;padding:13px 16px;font-weight:600;font-size:1rem;cursor:pointer;margin:0 0 16px;width:100%}.btn-sec:hover{background:rgba(242,101,34,.12)}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 </head>
@@ -73,7 +77,7 @@ a{color:var(--laranja)}
 <main>
 <div id="formulario">
   <h1>Ficha de inscrição</h1>
-  <p class="intro">Preencha os dados abaixo. Se você já combinou o dia, o horário e o início no atendimento, é só marcar aqui. Se ainda não combinou, falaremos com você pelo WhatsApp. A chave Pix é enviada pelo WhatsApp do Studio.</p>
+  <p class="intro">Preencha os dados abaixo. O dia, o horário e a data da primeira aula já foram combinados no atendimento: é só repetir aqui. Depois de enviar, a chave Pix chega no seu WhatsApp.</p>
 
   <form id="ficha" novalidate>
     <input class="hp" type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -103,19 +107,21 @@ a{color:var(--laranja)}
             <option value="">Selecione</option>
             <option>Nunca toquei</option><option>Iniciante</option><option>Já toco um pouco</option><option>Intermediário</option>
           </select></div>
-        <div class="full"><label for="objetivo">O que gosta de ouvir e o que quer aprender? <span class="op">(opcional)</span></label>
-          <textarea id="objetivo" maxlength="500" placeholder="Ex.: gosto de rock e quero tocar minhas músicas favoritas"></textarea>
-          <p class="dica">Usamos o gosto musical do aluno para montar as aulas.</p></div>
+        <div class="full"><label for="objetivo">O que o aluno quer aprender? <span class="op">(opcional)</span></label>
+          <textarea id="objetivo" maxlength="500" placeholder="Ex.: tocar as músicas que mais gosto"></textarea></div>
       </div>
     </fieldset>
 
-
-    <div id="extras"></div>
-    <button type="button" id="add2" class="btn-sec">+ Tenho outro filho(a) para matricular</button>
+    <fieldset id="mais-alunos">
+      <legend>Mais de um aluno?</legend>
+      <p class="dica" style="margin:0 0 12px">Irmão ou irmã também vai estudar? Adicione aqui. Responsável, endereço e regras são os mesmos.</p>
+      <div id="extras"></div>
+      <button type="button" id="add2" class="btn-sec">+ Adicionar outro aluno (irmão ou irmã)</button>
+      <div class="caixa" id="resumo" style="display:none;margin:0"></div>
+    </fieldset>
     <template id="tpl">
 <fieldset class="extra" data-n="{{N}}">
       <legend class="tit">Aluno {{N}}</legend>
-      <p class="dica" style="margin:0 0 12px">O responsável, o endereço e as regras são os mesmos. Preencha só os dados do aluno.</p>
       <div class="grid">
         <div class="full"><label for="aluno_nome_{{N}}">Nome completo do aluno <span class="req">*</span></label>
           <input type="text" id="aluno_nome_{{N}}" maxlength="120"></div>
@@ -129,16 +135,15 @@ a{color:var(--laranja)}
           <select id="tem_instrumento_{{N}}"><option value="">Selecione</option><option>Sim</option><option>Não</option><option>Ainda vou providenciar</option></select></div>
         <div class="full"><label for="nivel_{{N}}">Nível atual</label>
           <select id="nivel_{{N}}"><option value="">Selecione</option><option>Nunca toquei</option><option>Iniciante</option><option>Já toco um pouco</option><option>Intermediário</option></select></div>
-        <div class="full"><label for="objetivo_{{N}}">O que gosta de ouvir e o que quer aprender? <span class="op">(opcional)</span></label>
+        <div class="full"><label for="objetivo_{{N}}">O que o aluno quer aprender? <span class="op">(opcional)</span></label>
           <textarea id="objetivo_{{N}}" maxlength="500"></textarea></div>
-        <div><label for="dia1_{{N}}">1ª opção de dia <span class="req">*</span></label>
+        <div><label for="dia1_{{N}}">Dia da aula (combinado) <span class="req">*</span></label>
           <select id="dia1_{{N}}"><option value="">Selecione</option><option>Segunda</option><option>Terça</option><option>Quarta</option><option>Quinta</option><option>Sexta</option></select></div>
-        <div><label for="hora1_{{N}}">1ª opção de horário <span class="req">*</span></label>
+        <div><label for="hora1_{{N}}">Horário (combinado) <span class="req">*</span></label>
           <select id="hora1_{{N}}"><option value="">Selecione</option><option>13h</option><option>14h</option><option>15h</option><option>16h</option><option>17h</option><option>18h</option><option>Noite (a combinar)</option></select></div>
-        <div><label for="dia2_{{N}}">2ª opção de dia</label>
-          <select id="dia2_{{N}}"><option value="">Selecione</option><option>Segunda</option><option>Terça</option><option>Quarta</option><option>Quinta</option><option>Sexta</option></select></div>
-        <div><label for="hora2_{{N}}">2ª opção de horário</label>
-          <select id="hora2_{{N}}"><option value="">Selecione</option><option>13h</option><option>14h</option><option>15h</option><option>16h</option><option>17h</option><option>18h</option><option>Noite (a combinar)</option></select></div>
+        <div class="full"><label for="inicio_{{N}}">Data da primeira aula (combinada) <span class="req">*</span></label>
+          <input type="date" id="inicio_{{N}}">
+          <p class="dica">O vencimento deste aluno é no dia da primeira aula.</p></div>
       </div>
       <button type="button" class="btn-sec rem" style="margin-top:12px">Remover este aluno</button>
     </fieldset>
@@ -157,71 +162,74 @@ a{color:var(--laranja)}
           </select></div>
         <div><label for="responsavel_apelido">Como prefere ser chamado(a) <span class="op">(opcional)</span></label>
           <input type="text" id="responsavel_apelido" maxlength="60"></div>
-        <div><label for="whatsapp">WhatsApp com DDD <span class="req">*</span></label>
-          <input type="tel" id="whatsapp" inputmode="tel" maxlength="20" placeholder="(99) 99999-9999" autocomplete="tel" required></div>
-        <div><label for="email">E-mail <span class="op">(opcional)</span></label>
-          <input type="email" id="email" maxlength="120" autocomplete="email"></div>
+        <div class="full"><label for="whatsapp">WhatsApp com DDD <span class="req">*</span></label>
+          <input type="tel" id="whatsapp" inputmode="tel" maxlength="20" placeholder="(99) 99999-9999" autocomplete="tel" required>
+          <p class="dica">É por aqui que falamos com você e enviamos a chave Pix.</p></div>
       </div>
     </fieldset>
 
     <fieldset>
       <legend>Endereço da aula</legend>
-      <p class="dica" style="margin:0 0 12px">As aulas acontecem na casa do aluno. Informe onde o professor deve ir.</p>
+      <p class="dica" style="margin:0 0 12px">As aulas acontecem na casa do aluno. Assim o professor já chega sabendo onde é.</p>
       <div class="grid">
-        <div class="full"><label for="endereco_rua">Rua e número <span class="req">*</span></label>
-          <input type="text" id="endereco_rua" maxlength="160" autocomplete="street-address" required></div>
-        <div><label for="endereco_bairro">Bairro</label>
-          <input type="text" id="endereco_bairro" maxlength="80"></div>
-        <div><label for="cidade">Cidade</label>
+        <div class="full"><label for="endereco_rua">Rua <span class="req">*</span></label>
+          <input type="text" id="endereco_rua" maxlength="120" autocomplete="address-line1" placeholder="Ex.: Rua Monte Castelo" required></div>
+        <div><label for="endereco_num">Número <span class="req">*</span></label>
+          <input type="text" id="endereco_num" maxlength="20" required></div>
+        <div><label for="endereco_bairro">Bairro <span class="req">*</span></label>
+          <input type="text" id="endereco_bairro" maxlength="80" required></div>
+        <div class="full"><label for="cidade">Cidade</label>
           <input type="text" id="cidade" maxlength="80" value="Imperatriz - MA"></div>
-        <div class="full"><label for="endereco_complemento">Complemento ou ponto de referência <span class="op">(opcional)</span></label>
-          <input type="text" id="endereco_complemento" maxlength="160" placeholder="Condomínio, bloco, apto, próximo a..."></div>
+        <div class="full"><label class="opcao" for="predio_sim" style="margin:0"><input type="checkbox" id="predio_sim"><span>Moro em prédio ou condomínio</span></label></div>
+      </div>
+      <div class="grid" id="predio_campos" style="display:none;margin-top:10px">
+        <div class="full"><label for="predio_nome">Nome do prédio ou condomínio <span class="req">*</span></label>
+          <input type="text" id="predio_nome" maxlength="80" placeholder="Ex.: Prédio Versalhes"></div>
+        <div><label for="predio_bloco">Bloco <span class="op">(opcional)</span></label>
+          <input type="text" id="predio_bloco" maxlength="20"></div>
+        <div><label for="predio_apto">Número do apartamento <span class="req">*</span></label>
+          <input type="text" id="predio_apto" maxlength="20"></div>
+      </div>
+      <div class="grid" style="margin-top:14px">
+        <div class="full"><label for="endereco_ref">Ponto de referência <span class="op">(opcional)</span></label>
+          <input type="text" id="endereco_ref" maxlength="120" placeholder="Ex.: próximo à padaria"></div>
       </div>
     </fieldset>
 
     <fieldset>
-      <legend>Horário das aulas</legend>
-      <p class="dica" style="margin:0 0 12px">Uma aula por semana, com 1 hora de duração, de segunda a sexta. Marque na 1ª opção o horário combinado no atendimento. Se ainda não combinou, vamos confirmar com você.</p>
+      <legend>Dia e horário combinados</legend>
+      <p class="dica" style="margin:0 0 12px">Uma aula por semana, com 1 hora de duração, de segunda a sexta. Repita aqui o que foi combinado no atendimento.</p>
       <div class="grid">
-        <div><label for="dia1">1ª opção de dia <span class="req">*</span></label>
+        <div><label for="dia1">Dia da semana <span class="req">*</span></label>
           <select id="dia1" required><option value="">Selecione</option><option>Segunda</option><option>Terça</option><option>Quarta</option><option>Quinta</option><option>Sexta</option></select></div>
-        <div><label for="hora1">1ª opção de horário <span class="req">*</span></label>
+        <div><label for="hora1">Horário <span class="req">*</span></label>
           <select id="hora1" required><option value="">Selecione</option><option>13h</option><option>14h</option><option>15h</option><option>16h</option><option>17h</option><option>18h</option><option>Noite (a combinar)</option></select></div>
-        <div><label for="dia2">2ª opção de dia</label>
-          <select id="dia2"><option value="">Selecione</option><option>Segunda</option><option>Terça</option><option>Quarta</option><option>Quinta</option><option>Sexta</option></select></div>
-        <div><label for="hora2">2ª opção de horário</label>
-          <select id="hora2"><option value="">Selecione</option><option>13h</option><option>14h</option><option>15h</option><option>16h</option><option>17h</option><option>18h</option><option>Noite (a combinar)</option></select></div>
-        <div class="full"><label for="inicio">Data desejada para começar <span class="op">(opcional)</span></label>
-          <input type="date" id="inicio"></div>
+        <div class="full"><label for="inicio">Data da primeira aula <span class="req">*</span></label>
+          <input type="date" id="inicio" required>
+          <p class="dica">Já combinada no atendimento.</p></div>
       </div>
     </fieldset>
 
     <fieldset>
-      <legend>Valor e pagamento</legend>
-      <div class="caixa">
-        <p style="margin:0">Mensalidade: <span class="valor">R$ 250,00</span> por aluno</p>
-        <ul>
-          <li>O vencimento é fixo e segue a data da primeira aula.</li>
-          <li>A chave Pix é enviada pelo WhatsApp do Studio.</li>
-        </ul>
+      <legend>Valor e vencimento</legend>
+      <div class="caixa" style="border-color:var(--laranja);background:rgba(242,101,34,.08)">
+        <p style="margin:0">Mensalidade: <span class="valor">R$ 250,00</span> por aluno.</p>
+        <p style="margin:8px 0 0"><strong>O vencimento é todo mês no dia da primeira aula.</strong></p>
       </div>
-      <div class="grid">
-        <div class="full"><label for="venc">Prefere outro dia de vencimento? <span class="op">(opcional)</span></label>
-          <input type="number" id="venc" min="1" max="31" inputmode="numeric" placeholder="Dia do mês (1 a 31)">
-          <p class="dica">Se preencher, combinamos com você na confirmação.</p></div>
+      <label class="opcao" for="outro_venc"><input type="checkbox" id="outro_venc"><span>Quero outro dia de vencimento</span></label>
+      <div id="venc_campo" style="display:none">
+        <label for="venc">Qual dia do mês? (1 a 31)</label>
+        <input type="number" id="venc" min="1" max="31" inputmode="numeric" placeholder="Ex.: dia 18">
+        <p class="dica">Combinamos com você na confirmação.</p>
       </div>
     </fieldset>
 
     <fieldset>
-      <legend>Informações importantes</legend>
+      <legend>Observação para o professor</legend>
       <div class="grid">
         <div class="full"><label for="saude">Alguma observação que ajude o professor? <span class="op">(opcional)</span></label>
           <textarea id="saude" maxlength="600" placeholder="Ex.: alergias, necessidades especiais, cuidados com o aluno"></textarea>
           <p class="dica">Preencha só se quiser. Essa informação é usada apenas para cuidar melhor do aluno nas aulas.</p></div>
-        <div><label for="conheceu">Como conheceu o Studio?</label>
-          <select id="conheceu"><option value="">Selecione</option><option>Instagram</option><option>Indicação</option><option>Google</option><option>Outro</option></select></div>
-        <div><label for="conheceu_det">Detalhe <span class="op">(opcional)</span></label>
-          <input type="text" id="conheceu_det" maxlength="100" placeholder="Ex.: quem indicou"></div>
       </div>
     </fieldset>
 
@@ -262,7 +270,10 @@ a{color:var(--laranja)}
 <section class="ok" id="sucesso" aria-live="polite">
   <span class="check">✓</span>
   <h2>Inscrição recebida!</h2>
-  <p>Obrigado! O horário combinado no atendimento está registrado. Se ainda não combinou, falaremos com você pelo WhatsApp.</p>
+  <div class="caixa" style="text-align:left;max-width:420px;margin:14px auto 0">
+    <p style="margin:0"><strong>Falta só o pagamento.</strong> Em instantes enviamos a chave Pix para o seu WhatsApp.</p>
+  </div>
+  <p class="dica" style="margin-top:12px">Mensalidade R$ 250,00 por aluno. Vencimento: todo mês no dia da primeira aula.</p>
   <button type="button" id="baixarpdf" class="btn-sec" style="max-width:360px;margin:18px auto 0">Baixar cópia em PDF</button>
   <p class="dica" style="margin-top:8px">Guarde essa cópia com você. Ela fica só no seu aparelho.</p>
 </section>
@@ -293,11 +304,16 @@ a{color:var(--laranja)}
     this.value=s;
   });
 
+  function alterna(chk,alvo){var c=document.getElementById(chk),a=document.getElementById(alvo);c.addEventListener("change",function(){a.style.display=c.checked?"":"none"})}
+  alterna("predio_sim","predio_campos"); alterna("outro_venc","venc_campo");
+
   var ultimoEnvio=null;
-  var extras=document.getElementById("extras"), tpl=document.getElementById("tpl"), b2=document.getElementById("add2"), contador=1, MAX=8;
+  var extras=document.getElementById("extras"), tpl=document.getElementById("tpl"), b2=document.getElementById("add2"), resumo=document.getElementById("resumo"), contador=1, MAX=8;
   function numeros(){var n=2;extras.querySelectorAll(".extra").forEach(function(fs){fs.querySelector(".tit").textContent="Aluno "+n;n++});
-    b2.textContent=extras.children.length?"+ Adicionar mais um aluno":"+ Tenho outro filho(a) para matricular";
-    b2.style.display=(extras.children.length+1>=MAX)?"none":""}
+    var q=extras.children.length+1;
+    b2.textContent=q>1?"+ Adicionar mais um aluno":"+ Adicionar outro aluno (irmão ou irmã)";
+    b2.style.display=(q>=MAX)?"none":"";
+    if(q>1){resumo.style.display="";resumo.innerHTML="<strong>Resumo:</strong> "+q+" alunos × R$ 250,00 = <span class=\"valor\">R$ "+(q*250)+",00 por mês</span>"}else{resumo.style.display="none"}}
   b2.addEventListener("click",function(){
     contador++; var h=tpl.innerHTML.replace(/\{\{N\}\}/g,String(contador));
     var w=document.createElement("div"); w.innerHTML=h; var fs=w.firstElementChild; extras.appendChild(fs);
@@ -333,25 +349,24 @@ a{color:var(--laranja)}
       ultimoEnvio.lista.forEach(function(a,i){
         tit(ultimoEnvio.lista.length>1?"Aluno "+(i+1):"Dados do aluno");
         lin("Nome",a.aluno_nome);lin("Apelido",a.aluno_apelido);lin("Nascimento",dataBR(a.aluno_nascimento));
-        lin("Instrumento",a.instrumento);lin("Tem o instrumento",a.tem_instrumento);lin("Nível",a.nivel);lin("Objetivo",a.objetivo);
-        lin("1ª opção de horário",a.dia_pref1+" às "+a.horario_pref1);
-        if(a.dia_pref2)lin("2ª opção de horário",a.dia_pref2+" às "+(a.horario_pref2||""));
+        lin("Instrumento",a.instrumento);lin("Tem o instrumento",a.tem_instrumento);lin("Nível",a.nivel);lin("Quer aprender",a.objetivo);
+        lin("Dia e horário",a.dia_pref1+" às "+a.horario_pref1);
+        lin("Primeira aula",dataBR(a.inicio_previsto));
       });
       tit("Responsável");
-      lin("Nome",d0.responsavel_nome);lin("Parentesco",d0.responsavel_parentesco);lin("WhatsApp",d0.whatsapp);lin("E-mail",d0.email);
+      lin("Nome",d0.responsavel_nome);lin("Parentesco",d0.responsavel_parentesco);lin("WhatsApp",d0.whatsapp);
       tit("Endereço da aula");
       lin("Rua e número",d0.endereco_rua);lin("Bairro",d0.endereco_bairro);lin("Cidade",d0.cidade);lin("Complemento",d0.endereco_complemento);
       tit("Combinado");
-      lin("Início desejado",dataBR(d0.inicio_previsto));
-      lin("Mensalidade","R$ 250,00 por aluno");
-      if(d0.vencimento_pref)lin("Vencimento preferido","dia "+d0.vencimento_pref+" (a confirmar)");
+            lin("Mensalidade","R$ 250,00 por aluno");
+      lin("Vencimento",d0.vencimento_pref?"dia "+d0.vencimento_pref+" (pedido do responsável, a confirmar)":"todo mês no dia da primeira aula");
       lin("Uso de imagem",d0.imagem_autorizada==="sim"?"Autorizado":"Não autorizado");
       tit("Regras das aulas");
       var regras=["Aulas particulares de 1 hora, uma vez por semana, em horário fixo reservado para o aluno.",
         "Reposição: tem direito quem avisar com pelo menos 24 horas de antecedência. Falta sem aviso conta como aula dada. Se faltar à reposição já marcada, não haverá outra.",
         "Recesso de fim de ano: duas semanas (Natal e Ano Novo); a mensalidade de dezembro é cobrada normalmente.",
         "Trancamento: não há cobrança enquanto trancada, mas o horário é liberado. Ao voltar, o aluno entra como aluno novo, conforme os horários disponíveis.",
-        "O vencimento é fixo e segue a data da primeira aula. A chave Pix é enviada pelo WhatsApp quando a matrícula for confirmada."];
+        "O vencimento é fixo e segue a data da primeira aula. A chave Pix é enviada para o WhatsApp informado nesta ficha."];
       doc.setFont("helvetica","normal"); doc.setFontSize(9.5);
       regras.forEach(function(r){var t=doc.splitTextToSize("• "+r,W-2*M);nova();doc.text(t,M,y);y+=4.8*t.length+1.2});
       y+=2;nova();doc.setFontSize(9);doc.setTextColor(90,90,90);
@@ -370,13 +385,17 @@ a{color:var(--laranja)}
     erro.style.display="none";
     if(v("website")!==""){return}                       // robô
     var obrig=[["aluno_nome","o nome do aluno"],["aluno_nascimento","a data de nascimento"],["instrumento","o instrumento"],
-      ["responsavel_nome","o nome do responsável"],["whatsapp","o WhatsApp"],["endereco_rua","o endereço da aula"],
-      ["dia1","o dia da 1ª opção"],["hora1","o horário da 1ª opção"]];
+      ["responsavel_nome","o nome do responsável"],["whatsapp","o WhatsApp"],["endereco_rua","a rua do endereço da aula"],["endereco_num","o número do endereço"],["endereco_bairro","o bairro"],
+      ["dia1","o dia da semana"],["hora1","o horário"],["inicio","a data da primeira aula"]];
     for(var i=0;i<obrig.length;i++){
       if(!v(obrig[i][0])){mostrarErro("Falta preencher "+obrig[i][1]+".");document.getElementById(obrig[i][0]).focus();return}
     }
     if(v("whatsapp").replace(/\D/g,"").length<10){mostrarErro("Confira o WhatsApp: informe o DDD e o número.");document.getElementById("whatsapp").focus();return}
-    var em=v("email"); if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){mostrarErro("Confira o e-mail informado.");document.getElementById("email").focus();return}
+    var predio=document.getElementById("predio_sim").checked;
+    if(predio){
+      if(!v("predio_nome")){mostrarErro("Falta o nome do prédio ou condomínio.");document.getElementById("predio_nome").focus();return}
+      if(!v("predio_apto")){mostrarErro("Falta o número do apartamento.");document.getElementById("predio_apto").focus();return}
+    }
     var img=document.querySelector('input[name="imagem"]:checked');
     if(!img){mostrarErro("Escolha uma opção na autorização de uso de imagem.");return}
     if(!document.getElementById("aceite_regras").checked){mostrarErro("Para continuar, marque que leu e concorda com as regras das aulas.");return}
@@ -384,21 +403,25 @@ a{color:var(--laranja)}
     var exs=extras.querySelectorAll(".extra");
     for(var k=0;k<exs.length;k++){
       var n=exs[k].getAttribute("data-n"), ordem=k+2;
-      var ob2=[["aluno_nome_"+n,"o nome do aluno "+ordem],["aluno_nascimento_"+n,"a data de nascimento do aluno "+ordem],["instrumento_"+n,"o instrumento do aluno "+ordem],["dia1_"+n,"o dia da 1ª opção do aluno "+ordem],["hora1_"+n,"o horário da 1ª opção do aluno "+ordem]];
+      var ob2=[["aluno_nome_"+n,"o nome do aluno "+ordem],["aluno_nascimento_"+n,"a data de nascimento do aluno "+ordem],["instrumento_"+n,"o instrumento do aluno "+ordem],["dia1_"+n,"o dia da aula do aluno "+ordem],["hora1_"+n,"o horário do aluno "+ordem],["inicio_"+n,"a data da primeira aula do aluno "+ordem]];
       for(var j=0;j<ob2.length;j++){if(!v(ob2[j][0])){mostrarErro("Falta preencher "+ob2[j][1]+".");document.getElementById(ob2[j][0]).focus();return}}
     }
-    var venc=v("venc"); var vn=venc===""?null:parseInt(venc,10);
+    var pedeVenc=document.getElementById("outro_venc").checked; var venc=pedeVenc?v("venc"):""; var vn=venc===""?null:parseInt(venc,10);
+    if(pedeVenc&&vn===null){mostrarErro("Informe o dia de vencimento desejado ou desmarque a opção.");document.getElementById("venc").focus();return}
     if(vn!==null&&(isNaN(vn)||vn<1||vn>31)){mostrarErro("O dia de vencimento deve ser de 1 a 31.");return}
-    var conh=v("conheceu"), det=v("conheceu_det"); var como=nul(conh+(det?(conh?" — ":"")+det:""));
+    var rua=v("endereco_rua")+", "+v("endereco_num");
+    var comp=[];
+    if(predio){comp.push(v("predio_nome"));if(v("predio_bloco"))comp.push("bloco "+v("predio_bloco"));comp.push("apto "+v("predio_apto"))}
+    if(v("endereco_ref"))comp.push("ref.: "+v("endereco_ref"));
 
     var dados={
       aluno_nome:v("aluno_nome"), aluno_apelido:nul(v("aluno_apelido")), aluno_nascimento:nul(v("aluno_nascimento")),
       instrumento:v("instrumento"), tem_instrumento:nul(v("tem_instrumento")), nivel:nul(v("nivel")), objetivo:nul(v("objetivo")),
       responsavel_nome:v("responsavel_nome"), responsavel_parentesco:nul(v("parentesco")), responsavel_apelido:nul(v("responsavel_apelido")),
-      whatsapp:v("whatsapp"), email:nul(em),
-      endereco_rua:v("endereco_rua"), endereco_bairro:nul(v("endereco_bairro")), endereco_complemento:nul(v("endereco_complemento")), cidade:nul(v("cidade")),
-      dia_pref1:v("dia1"), horario_pref1:v("hora1"), dia_pref2:nul(v("dia2")), horario_pref2:nul(v("hora2")),
-      inicio_previsto:nul(v("inicio")), vencimento_pref:vn, saude_obs:nul(v("saude")), como_conheceu:como,
+      whatsapp:v("whatsapp"), email:null,
+      endereco_rua:rua, endereco_bairro:nul(v("endereco_bairro")), endereco_complemento:nul(comp.join(" · ")), cidade:nul(v("cidade")),
+      dia_pref1:v("dia1"), horario_pref1:v("hora1"), dia_pref2:null, horario_pref2:null,
+      inicio_previsto:nul(v("inicio")), vencimento_pref:vn, saude_obs:nul(v("saude")), como_conheceu:null,
       imagem_autorizada:img.value, aceite_regras:true, aceite_privacidade:true
     };
     var lista=[dados];
@@ -411,7 +434,7 @@ a{color:var(--laranja)}
         var d2=JSON.parse(JSON.stringify(dados));
         d2.aluno_nome=v("aluno_nome_"+nn); d2.aluno_apelido=nul(v("aluno_apelido_"+nn)); d2.aluno_nascimento=nul(v("aluno_nascimento_"+nn));
         d2.instrumento=v("instrumento_"+nn); d2.tem_instrumento=nul(v("tem_instrumento_"+nn)); d2.nivel=nul(v("nivel_"+nn)); d2.objetivo=nul(v("objetivo_"+nn));
-        d2.dia_pref1=v("dia1_"+nn); d2.horario_pref1=v("hora1_"+nn); d2.dia_pref2=nul(v("dia2_"+nn)); d2.horario_pref2=nul(v("hora2_"+nn));
+        d2.dia_pref1=v("dia1_"+nn); d2.horario_pref1=v("hora1_"+nn); d2.inicio_previsto=nul(v("inicio_"+nn));
         d2.grupo_familia=g; lista.push(d2);
       }
     }
