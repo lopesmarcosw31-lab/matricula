@@ -284,7 +284,7 @@ a{color:var(--laranja)}
 <script>
 (function(){
   var URL_API="https://yoyfptymvdylngofjtat.supabase.co/rest/v1/inscricoes";
-  var CHAVE="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlveWZwdHltdmR5bG5nb2ZqdGF0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2NTg4MzAsImV4cCI6MjExMTIzNDgzMH0.eSSQqVquRq1k2KRtx1dnHdfE83tmmButb1jZgpVkUMY";
+  var CHAVE="sb_publishable_YuuE6RDDUltFIgUPqq0MUQ_G-kggeHH";
   var f=document.getElementById("ficha"), erro=document.getElementById("erro"), btn=document.getElementById("enviar");
   function v(id){var e=document.getElementById(id);return e?(e.value||"").trim():""}
   function nul(s){return s===""?null:s}
@@ -439,7 +439,7 @@ a{color:var(--laranja)}
       }
     }
     btn.disabled=true; btn.textContent="Enviando...";
-    fetch(URL_API,{method:"POST",headers:{"apikey":CHAVE,"Authorization":"Bearer "+CHAVE,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(lista)})
+    fetch(URL_API,{method:"POST",headers:{"apikey":CHAVE,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(lista)})
     .then(function(r){
       if(r.ok||r.status===201){
         ultimoEnvio={lista:lista,quando:new Date()};
