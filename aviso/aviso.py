@@ -7,7 +7,7 @@ ESTADO = "state/total.json"
 DEST = ["lopesmarcosw31@gmail.com", "anne.carvalho.adm@gmail.com"]
 
 req = urllib.request.Request(API, data=b"{}", headers={
-    "apikey": CHAVE, "Authorization": "Bearer " + CHAVE, "Content-Type": "application/json"})
+    "apikey": CHAVE, "Content-Type": "application/json"})
 r = json.load(urllib.request.urlopen(req, timeout=30))
 total = r[0]["total"] if isinstance(r, list) else r["total"]
 
