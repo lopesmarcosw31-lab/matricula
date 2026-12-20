@@ -4,7 +4,7 @@ from email.message import EmailMessage
 API = "https://yoyfptymvdylngofjtat.supabase.co/rest/v1/rpc/resumo_inscricoes"
 CHAVE = os.environ["SUPABASE_ANON"]
 ESTADO = "state/total.json"
-DEST = ["lopesmarcosw31@gmail.com", "anne.carvalho.adm@gmail.com"]
+DEST = [e.strip() for e in os.environ["AVISO_DESTINOS"].split(",") if e.strip()]
 
 req = urllib.request.Request(API, data=b"{}", headers={
     "apikey": CHAVE, "Content-Type": "application/json"})
